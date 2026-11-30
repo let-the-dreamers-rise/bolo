@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolo · Speak your shop online</title>
+<meta name="description" content="Speak your stock list in Hindi or any Indian language. Bolo builds a live store with photos, a QR code, WhatsApp ordering and an ONDC-ready catalog in under a minute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+</head>
+<body>
+
+<!-- ============ SELLER STUDIO ============ -->
+<div id="studio">
+<header class="top">
+  <div class="brand"><span class="logo">बो</span><b>Bolo</b><span class="tag">Speak your shop online · Bharat 2036</span></div>
+  <nav><a href="#how" class="lnk">How it works</a><a href="#biz" class="lnk">Business</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <h1>Bolo, aur dukaan online.<br><span class="hl">Speak your stock list. Get a store that takes orders.</span></h1>
+    <p class="sub">India has <b>1.3 crore+ kirana stores</b> and lakhs of artisans. Most are still offline because every app wants them to type a catalog in English. With Bolo the owner just talks, in Hindi or any Indian language. In under a minute they get a live store with photos, a QR poster for the counter, WhatsApp ordering and an <b>ONDC-ready catalog</b>. Updating stock is one sentence: <i>“jalebi khatam”</i>.</p>
+  </div>
+</section>
+
+<div class="studio-grid">
+  <section class="card speak">
+    <div class="step"><span>1</span> Bolo: tell us about your shop</div>
+    <div class="presets">Try a real shop:
+      <button data-preset="namkeen">Sarafa namkeen shop (Hindi)</button>
+      <button data-preset="kirana">Vijay Nagar kirana (Hinglish)</button>
+      <button data-preset="chanderi">Chanderi weaver (artisan)</button>
+    </div>
+    <div class="microw">
+      <button id="mic" class="mic" title="Tap and speak"><span class="ring"></span><svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg></button>
+      <div>
+        <div id="micHint" class="mic-hint">Tap the mic and speak naturally:<br><small>shop name, area, items with prices, timings, delivery.</small></div>
+        <select id="lang" title="Speaking language">
+          <option value="hi-IN">हिन्दी (Hindi)</option><option value="en-IN">English (India)</option><option value="mr-IN">मराठी</option><option value="gu-IN">ગુજરાતી</option><option value="ta-IN">தமிழ்</option><option value="te-IN">తెలుగు</option><option value="bn-IN">বাংলা</option><option value="kn-IN">ಕನ್ನಡ</option><option value="pa-IN">ਪੰਜਾਬੀ</option>
+        </select>
+      </div>
+    </div>
+    <textarea id="txt" placeholder="…or type / paste it here. Example: मेरी दुकान का नाम शर्मा नमकीन है, रतलामी सेव 240 रुपये किलो…"></textarea>
+    <div class="row">
+      <input id="phone" inputmode="tel" placeholder="WhatsApp number for orders (10 digits)">
+      <button id="build" class="cta">Build my store →</button>
+    </div>
+    <div id="stages" class="stages"></div>
+
+    <div id="updateBox" class="update hidden">
+      <div class="step"><span>2</span> Stock changed? Just say it.</div>
+      <div class="presets"><button id="updPreset">“काजू कतली खत्म, जलेबी अब 180, नया: समोसा 15 रुपये पीस”</button></div>
+      <div class="row">
+        <button id="mic2" class="mic sm" title="Speak an update"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg></button>
+        <input id="upd" placeholder="e.g. poha 5 rupay sasta, gulab jamun khatam">
+        <button id="apply" class="cta sm">Update</button>
+      </div>
+      <ul id="changes" class="changes"></ul>
+    </div>
+
+    <div id="share" class="share hidden">
+      <div class="step"><span>3</span> Share it. Customers order on WhatsApp.</div>
+      <div class="sharegrid">
+        <div id="qr" class="qr"></div>
+        <div class="sharebtns">
+          <a id="openStore" class="ghost" target="_blank" rel="noopener">Open store link ↗</a>
+          <button id="copyLink" class="ghost">Copy store link</button>
+          <button id="poster" class="ghost">Print counter QR poster</button>
+          <button id="ondc" class="ghost">Download ONDC catalog (JSON)</button>
+          <a id="waShare" class="ghost" target="_blank" rel="noopener">Send to customers on WhatsApp ↗</a>
+        </div>
+      </div>
+      <div id="health" class="health"></div>
+    </div>
+    <p id="engine" class="muted small"></p>
+  </section>
+
+  <section class="phonewrap">
+    <div class="phone"><div class="notch"></div><div id="preview" class="screen"><div class="empty"><div class="big">🛍️</div><b>Your store appears here</b><span>Speak or pick a sample shop on the left.</span></div></div></div>
+    <p class="muted small center">Live customer view. This exact page opens from the QR code.</p>
+  </section>
+</div>
+
+<section id="how" class="card how">
+  <h2>How Bolo works</h2>
+  <div class="flow">
+    <div><b>1. Speech in any language</b><span>On-device speech recognition (hi-IN, mr-IN, ta-IN…). No typing, no English, no forms.</span></div>
+    <div><b>2. Catalog agent</b><span>An LLM turns rambling speech into a structured catalog: bilingual names, units, prices, categories, timings, delivery terms. Missing prices are flagged, never invented.</span></div>
+    <div><b>3. Store in a link</b><span>The whole store is compressed into the URL itself. No server database, no login, works on any phone, free to host for a crore shops.</span></div>
+    <div><b>4. Orders on WhatsApp</b><span>Customers tap, build a cart and send a ready-made order to the owner's WhatsApp, the app they already use all day.</span></div>
+    <div><b>5. ONDC-ready</b><span>One tap exports a Beckn/ONDC catalog so the same shop can be listed on Paytm, PhonePe Pincode, Magicpin and every ONDC buyer app.</span></div>
+    <div><b>6. Voice stock updates</b><span>“Jalebi khatam”, “atta 10 rupay mehenga”: the agent edits the live catalog. A catalog that stays true is what makes digital orders work.</span></div>
+  </div>
+</section>
+
+<section id="biz" class="card how">
+  <h2>Why this is a company, not a feature</h2>
+  <div class="biz">
+    <div><b class="num">1.3 cr+</b><span>kirana stores in India, and most have no digital catalog at all. The government's DigiDukaan + ONDC push needs a way to onboard them.</span></div>
+    <div><b class="num">₹0</b><span>to the shop owner. Revenue: ONDC seller-app commission (seller-side network participant), ₹99/month Pro (stock alerts, offers, multiple staff), and FMCG brand placements.</span></div>
+    <div><b class="num">&lt; 60 s</b><span>from first word to a store that takes orders, versus field agents typing catalogs shop by shop, which is how seller apps onboard today.</span></div>
+  </div>
+</section>
+</main>
+<footer>Bolo · built for BUILD 2036, TiE Global Summit, Indore. Prototype: stores live entirely in their link; nothing is stored on our servers.</footer>
+</div>
+
+<!-- ============ CUSTOMER STORE (opened from link / QR) ============ -->
+<div id="storePage" class="storepage hidden"><div id="storeFull" class="screen full"></div></div>
+
+<div id="printable" class="printable"></div>
+<script src="/app.js"></script>
+<script src="/demo.js"></script>
+</body>
+</html>

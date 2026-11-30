@@ -1,0 +1,68 @@
+[
+ {
+  "id": "Namkeen shop (Hindi)",
+  "gt": 9,
+  "found": 9,
+  "priceOk": 9,
+  "invented": 0,
+  "extra": 0,
+  "shop": "Sharma Namkeen Bhandar",
+  "ms": 9044,
+  "model": "gpt (pollinations)"
+ },
+ {
+  "id": "Kirana (Hinglish)",
+  "gt": 11,
+  "found": 9,
+  "priceOk": 9,
+  "invented": 0,
+  "extra": 0,
+  "shop": "Gupta General Store",
+  "ms": 10454,
+  "model": "gpt (pollinations, keyless)"
+ },
+ {
+  "id": "Chanderi weaver (Hindi)",
+  "gt": 4,
+  "found": 4,
+  "priceOk": 4,
+  "invented": 0,
+  "extra": 1,
+  "shop": "Rukhsana Chanderi Handloom",
+  "ms": 7785,
+  "model": "gpt (pollinations, keyless)"
+ },
+ {
+  "id": "Sabzi cart (messy speech)",
+  "gt": 7,
+  "found": 7,
+  "priceOk": 7,
+  "invented": 0,
+  "extra": 0,
+  "shop": "Rajwada Sabzi Thela",
+  "ms": 8665,
+  "model": "gpt (pollinations, keyless)"
+ },
+ {
+  "id": "Marathi dairy",
+  "gt": 5,
+  "found": 5,
+  "priceOk": 5,
+  "invented": 0,
+  "extra": 0,
+  "shop": "Sai Dairy",
+  "ms": 6627,
+  "model": "gpt (pollinations, keyless)"
+ },
+ {
+  "id": "Bangle artisan (Hinglish)",
+  "gt": 4,
+  "found": 4,
+  "priceOk": 4,
+  "invented": 0,
+  "extra": 0,
+  "shop": "Firozabad Glass Bangles",
+  "ms": 8301,
+  "model": "gpt (pollinations, keyless)"
+ }
+]
